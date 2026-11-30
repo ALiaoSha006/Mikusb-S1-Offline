@@ -42,7 +42,7 @@ https://xgdata.xoyo.games:893/bisdk/batchpush
 |------|------|
 | 虚拟化软件 | VMware Workstation 17 |
 | 客户机系统 | Windows 10 x64（独立虚拟机） |
-| 网络状态 | 虚拟机网络适配器断开，**全程零网络** |
+| 网络状态 | 虚拟机网络适配器断开，物理机无网络，**全程零网络** |
 | 整合包 | MikuSB S1 v1.2（来源：B 站 BV11Qyrz9EE4） |
 | 部署结构 | `Game\`、`Engine\`、`S1\` 三者同级目录 |
 
