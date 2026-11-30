@@ -94,6 +94,12 @@ enable_offline_mode.bat remove
 
 ## 四、来源与免责声明
 
+
+本仓库的脚本是为以下开源项目准备的离线部署配套：
+
+- **[MikuLeaks/MikuSB](https://github.com/MikuLeaks/MikuSB)** —— 开源 C#/.NET 服务端模拟器，用于本地协议与网络实验研究（`SdkServer`、`GameServer` 与可选的本地 HTTP/HTTPS 代理）。
+- **[xianfishart/MikuSB-S1](https://github.com/xianfishart/MikuSB-S1)** —— 个人维护的 MikuSB 服务端修改版（本地 S1 环境）。上游项目：[dubstream3/MikuSB](https://github.com/dubstream3/MikuSB)。
+
 - 整合包与游戏本体来源：B 站视频 [BV11Qyrz9EE4《尘白禁区PC单机修复记录【完】》](https://www.bilibili.com/video/BV11Qyrz9EE4/)
 - 验证环境：VMware Workstation 17 / Windows 10 x64，全程断网通过
 
