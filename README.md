@@ -1,4 +1,4 @@
-# MikuSB S1 完全离线单机部署脚本
+# MikuSB S1 尘白禁区完全离线单机部署脚本
 
 > English: Helper scripts to make the MikuSB S1 single-player package run **fully offline** (no internet, not even on first launch). See the Chinese sections below; commands and file names are universal.
 
