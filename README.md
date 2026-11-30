@@ -10,7 +10,7 @@
 
 ### 问题根源
 
-整合包自带的补丁 DLL（`MikuSB-Patch.dll`）通过 IAT hook 把 SDK 域名 `xgsdk.xoyo.games` 重定向到本机 `127.0.0.1`，但**漏掉了一个域名**：
+整合包自带的补丁 DLL（MikuSB-Patch.dll）通过 IAT hook 把 SDK 域名 xgsdk.xoyo.games 重定向到本机 127.0.0.1，但**漏掉了一个域名**：
 
 ```
 https://xgdata.xoyo.games:893/bisdk/batchpush
@@ -23,7 +23,7 @@ https://xgdata.xoyo.games:893/bisdk/batchpush
 | 有网络 | 正常进游戏 | 该域名能解析，请求快速返回（成功或被拒都无所谓） |
 | 无网络 | 一直转圈 → 「服务端未开放」 | DNS 解析失败（`libcurl error 6: Could not resolve host`），SDK 阻塞等待，**连带把登录流程卡死** |
 
-关键点：服务端其实已经把登录、账号、服务器列表全部在本地生成好了（日志里全是 `127.0.0.1` 的 `200`），**不存在需要联网获取的数据**。唯一的拦路虎就是这个漏网的埋点请求在断网时解析失败。
+关键点：服务端其实已经把登录、账号、服务器列表全部在本地生成好了，**不存在需要联网获取的数据**。唯一的拦路虎就是这个漏网的埋点请求在断网时解析失败。
 
 ### 解决思路
 
