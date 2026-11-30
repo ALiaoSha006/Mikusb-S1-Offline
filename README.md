@@ -52,7 +52,21 @@ https://xgdata.xoyo.games:893/bisdk/batchpush
 
 ## 三、使用方法
 
-### 运行顺序速查（先看这里）
+### 前置准备：先按视频部署好整合包与游戏本体
+
+本仓库只提供**让整合包全离线运行的辅助脚本**，**不包含 MikuSB S1 整合包和游戏本体**。请先完成以下准备：
+
+1. **获取文件**：按 B 站视频 [BV11Qyrz9EE4《尘白禁区PC单机修复记录【完】》](https://www.bilibili.com/video/BV11Qyrz9EE4/) 的说明（简介 / 置顶评论）获取 **MikuSB S1 整合包** 与**对应版本的游戏本体**。具体下载渠道与版本搭配以视频作者给出的为准，本仓库不提供也不代为分发。
+2. **按视频教程和说明文档完成基础部署**，重点核对这几项（细节以视频和整合包说明书为准）：
+   - 目录结构：`Game\`、`Engine\`、`S1\` 三者同级放置
+   - 修改 `S1\Config\Config.json` 中的 `Loader.GamePath`，指向真实的 `Game\Binaries\Win64\Game.exe`。**默认值是占位符 `C:\Path\To\...`，不改会报 `Game executable not found`，游戏根本启动不了**
+   - 按整合包说明书把回环地址 `43.153.191.68/32`、`10.128.16.213/24` 添加到 `Loopback Pseudo-Interface 1`
+   - 确认 `S1\Patch\MikuSB-Patch.dll` 存在（补丁 DLL 缺失同样会卡登录）
+3. **先确认联网状态下能正常进游戏**，再回到本仓库做离线配置。本仓库解决的是"断网后进不去"这一步，不替代整合包的基础部署。
+
+完成以上三步后，再按下面的脚本顺序操作。
+
+### 运行顺序速查
 
 两个 bat 性质不同：`enable_offline_mode.bat` 是**配置脚本**（只跑一次），`fresh_vm_offline_test.bat` 是**验证脚本**（可选，跑的时候需要你在中途开服进游戏）。
 
