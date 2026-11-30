@@ -1,0 +1,102 @@
+# MikuSB S1 完全离线单机部署脚本
+
+> English: Helper scripts to make the MikuSB S1 single-player package run **fully offline** (no internet, not even on first launch). See the Chinese sections below; commands and file names are universal.
+
+针对 B 站视频 [BV11Qyrz9EE4《尘白禁区PC单机修复记录【完】》](https://www.bilibili.com/video/BV11Qyrz9EE4/) 提供的 **MikuSB S1 整合包 + 对应游戏本体**。让整套环境在**完全无网络**的虚拟机里也能正常进游戏，不再卡「服务端未开放」。
+
+---
+
+## 一、原理
+
+### 问题根源
+
+整合包自带的补丁 DLL（`MikuSB-Patch.dll`）通过 IAT hook 把 SDK 域名 `xgsdk.xoyo.games` 重定向到本机 `127.0.0.1`，但**漏掉了一个域名**：
+
+```
+https://xgdata.xoyo.games:893/bisdk/batchpush
+```
+
+这是 SDK 的**埋点上报**请求（统计数据用，不参与游戏逻辑）。两种环境的表现：
+
+| 环境 | 表现 | 原因 |
+|------|------|------|
+| 有网络 | 正常进游戏 | 该域名能解析，请求快速返回（成功或被拒都无所谓） |
+| 无网络 | 一直转圈 → 「服务端未开放」 | DNS 解析失败（`libcurl error 6: Could not resolve host`），SDK 阻塞等待，**连带把登录流程卡死** |
+
+关键点：服务端其实已经把登录、账号、服务器列表全部在本地生成好了（日志里全是 `127.0.0.1` 的 `200`），**不存在需要联网获取的数据**。唯一的拦路虎就是这个漏网的埋点请求在断网时解析失败。
+
+### 解决思路
+
+服务端自带一个 SOCKS5 代理（`Proxy.dll`，监听 `18888` 端口），配置里有个开关 `Loader.SetAllProxy`：
+
+- 默认 `false`：SDK 只走补丁 hook 过的域名，漏网的 `xgdata` 直连公网 → 断网就卡死
+- 设为 `true`：服务端给游戏进程注入环境变量 `ALL_PROXY=socks5h://127.0.0.1:18888`，**SDK 所有 HTTP/HTTPS 请求（含漏网域名）全部走本地代理** → 彻底不碰外网，断网也能进
+
+这就是 `enable_offline_mode.bat` 做的事。
+
+---
+
+## 二、运行环境
+
+**已在以下环境完整验证（全程断网）：**
+
+| 项目 | 配置 |
+|------|------|
+| 虚拟化软件 | VMware Workstation 17 |
+| 客户机系统 | Windows 10 x64（独立虚拟机） |
+| 网络状态 | 虚拟机网络适配器断开，**全程零网络** |
+| 整合包 | MikuSB S1 v1.2（来源：B 站 BV11Qyrz9EE4） |
+| 部署结构 | `Game\`、`Engine\`、`S1\` 三者同级目录 |
+
+**重要前提：** 游戏客户端与服务端都在**同一台虚拟机**内，不需要宿主机做端口转发或改 hosts。整合包自带的回环地址（`43.153.191.68`、`10.128.16.213`）按说明书添加即可。
+
+---
+
+## 三、使用方法
+
+### 运行顺序速查（先看这里）
+
+两个 bat 性质不同：`enable_offline_mode.bat` 是**配置脚本**（只跑一次），`fresh_vm_offline_test.bat` 是**验证脚本**（可选，跑的时候需要你在中途开服进游戏）。
+
+**首次部署 —— 完整顺序：**
+
+```
+① enable_offline_mode.bat   ← 管理员运行，输入 S1 路径（只跑这一次）
+② 断开虚拟机网络
+③ 整合包「一键启动.cmd」    ← 启动服务端，输入 game 进游戏
+```
+
+**想顺便验证离线效果 —— 可选插入一步：**
+
+```
+① enable_offline_mode.bat   ← 管理员运行（只跑一次）
+② fresh_vm_offline_test.bat ← 管理员运行，输入 S1 路径
+   （脚本会提示你：此时去运行「一键启动.cmd」并输入 game 进游戏，
+     进游戏后回到脚本窗口按任意键，它开始抓连接和日志）
+③ 整合包「一键启动.cmd」    ← 在脚本提示时运行
+```
+
+**日常启动 —— 不用跑任何 bat：**
+
+```
+① 整合包「一键启动.cmd」 → 输入 game
+```
+
+### 还原配置
+
+如果需要恢复联网或复原原始配置：
+
+```bat
+enable_offline_mode.bat remove
+```
+
+它会从 `Config.json.offline.bak` 还原原始配置。
+
+---
+
+## 四、来源与免责声明
+
+- 整合包与游戏本体来源：B 站视频 [BV11Qyrz9EE4《尘白禁区PC单机修复记录【完】》](https://www.bilibili.com/video/BV11Qyrz9EE4/)
+- 验证环境：VMware Workstation 17 / Windows 10 x64，全程断网通过
+
+本仓库仅包含辅助脚本，**不提供游戏本体或整合包文件**。仅供个人学习与技术研究，请支持正版。使用者需自行遵守相关软件与服务条款。
