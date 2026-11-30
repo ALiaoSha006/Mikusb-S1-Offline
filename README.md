@@ -32,8 +32,6 @@ https://xgdata.xoyo.games:893/bisdk/batchpush
 - 默认 `false`：SDK 只走补丁 hook 过的域名，漏网的 `xgdata` 直连公网 → 断网就卡死
 - 设为 `true`：服务端给游戏进程注入环境变量 `ALL_PROXY=socks5h://127.0.0.1:18888`，**SDK 所有 HTTP/HTTPS 请求（含漏网域名）全部走本地代理** → 彻底不碰外网，断网也能进
 
-这就是 `enable_offline_mode.bat` 做的事。
-
 ---
 
 ## 二、运行环境
