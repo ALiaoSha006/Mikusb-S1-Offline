@@ -62,7 +62,7 @@ https://xgdata.xoyo.games:893/bisdk/batchpush
    - 修改 `S1\Config\Config.json` 中的 `Loader.GamePath`，指向真实的 `Game\Binaries\Win64\Game.exe`。**默认值是占位符 `C:\Path\To\...`，不改会报 `Game executable not found`，游戏根本启动不了**
    - 按整合包说明书把回环地址 `43.153.191.68/32`、`10.128.16.213/24` 添加到 `Loopback Pseudo-Interface 1`
    - 确认 `S1\Patch\MikuSB-Patch.dll` 存在（补丁 DLL 缺失同样会卡登录）
-3. **先确认联网状态下能正常进游戏**，再回到本仓库做离线配置。本仓库解决的是"断网后进不去"这一步，不替代整合包的基础部署。
+3. **先确认能正常进到登录界面**，再回到本仓库做离线配置。本仓库解决的是"断网 服务端未开放 进不去"这一步，不替代整合包的基础部署。
 
 完成以上三步后，再按下面的脚本顺序操作。
 
@@ -74,14 +74,13 @@ https://xgdata.xoyo.games:893/bisdk/batchpush
 
 ```
 ① enable_offline_mode.bat   ← 管理员运行，输入 S1 路径（只跑这一次）
-② 断开虚拟机网络
-③ 整合包「一键启动.cmd」    ← 启动服务端，输入 game 进游戏
+② 整合包「一键启动.cmd」    ← 启动服务端，输入 game 进游戏
 ```
 
 **想顺便验证离线效果 —— 可选插入一步：**
 
 ```
-① enable_offline_mode.bat   ← 管理员运行（只跑一次）
+① enable_offline_mode.bat   ← 管理员运行，输入 S1 路径（只跑一次）
 ② fresh_vm_offline_test.bat ← 管理员运行，输入 S1 路径
    （脚本会提示你：此时去运行「一键启动.cmd」并输入 game 进游戏，
      进游戏后回到脚本窗口按任意键，它开始抓连接和日志）
